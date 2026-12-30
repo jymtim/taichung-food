@@ -16,87 +16,699 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="thumb.png">
 <meta name="claude:search" content="台中各行政區在地美食口袋名單，整理自網友推薦。可依行政區、餐點種類與關鍵字找店，點按鈕開 Google 地圖，並收藏或標記去過的店。紅底配直式招牌的外觀，又稱美食清單、美食地圖。">
-<meta name="theme-color" content="#b9151b">
+<meta name="theme-color" content="#1b4937">
 <style>
-:root{color-scheme:light;--red:#b9151b;--deep:#8d0c12;--sun:#ffd422;--bg:#fff;--card:#fff;--ink:#221413;--soft:#6b5654;--line:#e6d9d7;--tint:#fbefed;--link:#a81218}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--red:#8f1015;--deep:#64090d;--bg:#1a1010;--card:#261817;--ink:#fbeeec;--soft:#cdb3b0;--line:#4a3230;--tint:#331f1e;--link:#ffaca6}}
-:root[data-theme=dark]{color-scheme:dark;--red:#8f1015;--deep:#64090d;--bg:#1a1010;--card:#261817;--ink:#fbeeec;--soft:#cdb3b0;--line:#4a3230;--tint:#331f1e;--link:#ffaca6}
+:root{
+  color-scheme:light;
+  --paper:#f6efe2;
+  --paper-alt:#ede3d1;
+  --card:#fffdf8;
+  --ink:#1a241e;
+  --soft:#4e5d54;
+  --line:#cfc4b0;
+  --frame:#223329;
+  --tile:#1b4937;
+  --tile-deep:#133528;
+  --tile-soft:#e4efe9;
+  --chili:#c23610;
+  --chili-hover:#a32b0b;
+  --chili-soft:#fcebe5;
+  --mustard:#e6a117;
+  --mustard-soft:#fdf2d6;
+  --mustard-ink:#6b3e00;
+  --shadow:3px 3px 0 #223329;
+  --shadow-sm:2px 2px 0 #223329;
+  --focus:#e6a117;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    color-scheme:dark;
+    --paper:#121916;
+    --paper-alt:#19231f;
+    --card:#1e2924;
+    --ink:#f3ede0;
+    --soft:#b2c0b7;
+    --line:#35463d;
+    --frame:#4d6558;
+    --tile:#276b50;
+    --tile-deep:#0d1f18;
+    --tile-soft:#1e382d;
+    --chili:#c93d16;
+    --chili-hover:#de4d24;
+    --chili-soft:#3d1f16;
+    --mustard:#f0b429;
+    --mustard-soft:#3a2d11;
+    --mustard-ink:#ffd980;
+    --shadow:3px 3px 0 #090e0c;
+    --shadow-sm:2px 2px 0 #090e0c;
+    --focus:#f0b429;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#121916;
+  --paper-alt:#19231f;
+  --card:#1e2924;
+  --ink:#f3ede0;
+  --soft:#b2c0b7;
+  --line:#35463d;
+  --frame:#4d6558;
+  --tile:#276b50;
+  --tile-deep:#0d1f18;
+  --tile-soft:#1e382d;
+  --chili:#c93d16;
+  --chili-hover:#de4d24;
+  --chili-soft:#3d1f16;
+  --mustard:#f0b429;
+  --mustard-soft:#3a2d11;
+  --mustard-ink:#ffd980;
+  --shadow:3px 3px 0 #090e0c;
+  --shadow-sm:2px 2px 0 #090e0c;
+  --focus:#f0b429;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:hidden}
-.in{max-width:1240px;margin:auto;padding-inline:16px}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{
+  background:var(--paper);
+  background-image:
+    linear-gradient(to right,color-mix(in srgb,var(--line) 28%,transparent) 1px,transparent 1px),
+    linear-gradient(to bottom,color-mix(in srgb,var(--line) 28%,transparent) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);
+  font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+.in{max-width:1240px;margin:0 auto;padding-inline:16px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #221413}
-header{background:var(--red);color:#fff;padding-top:26px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0;font-weight:900}
-header p{margin:8px 0 0;max-width:36em}
-#signs{display:flex;gap:10px;overflow-x:auto;padding:20px 4px 0;margin-inline:-4px;scrollbar-width:thin;scrollbar-color:#fff8 transparent}
-.sign{flex:none;width:58px;height:172px;border:3px solid #fff;border-bottom:0;border-radius:8px 8px 0 0;background:#fff;color:var(--deep);padding:12px 0 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-weight:800}
-.sign span{writing-mode:vertical-rl;font-size:23px;letter-spacing:3px;line-height:1}
-.sign small{font-size:14px;line-height:1}
-.sign[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#3a0507}
-#bar{background:var(--tint);border-bottom:1px solid var(--line);padding-block:14px}
-#bar .in{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-#bar label{font-size:14px;color:var(--soft)}
-#bar input,#bar select{display:block;width:100%;height:46px;font-size:16px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink);padding:0 12px}
-#act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:16px}
-#count{margin-right:auto;font-weight:700}
-.b{min-height:44px;border:1px solid var(--soft);background:var(--card);border-radius:8px;padding:6px 14px}
-.b[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#3a0507;font-weight:700}
-h2{font-size:26px;margin:28px 0 10px;font-weight:900;line-height:1.2}
-h2 small{font-size:15px;font-weight:400;color:var(--soft)}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column}
-article.pick{outline:4px solid var(--sun)}
-h3{font-size:20px;margin:0;line-height:1.35;overflow-wrap:anywhere}
-article p{margin:4px 0 0;overflow-wrap:anywhere}
-.loc{color:var(--soft);font-size:15px}
-.st{font-size:14px;color:var(--soft)}
-.st b{color:var(--link)}
-.do{display:flex;gap:8px;margin-top:auto;padding-top:12px}
-.go{flex:1;min-height:44px;display:grid;place-items:center;background:var(--red);color:#fff;text-decoration:none;border-radius:8px;font-weight:700}
-.no{flex:1;font-size:14px;color:var(--soft);align-self:center}
-.do .b{padding:6px 10px}
-#none{padding:48px 0;text-align:center}
-footer{background:var(--deep);color:#fff;margin-top:44px;padding-block:28px}
-footer h2{margin:0 0 8px;font-size:22px}
-footer ul{margin:0;padding-left:1.2em;max-width:46em}
-footer li{margin:6px 0}
-footer a{color:var(--sun)}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#221413;color:#fff;padding:10px 18px;border-radius:8px;border:1px solid #fff6}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+svg.ic{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle}
+
+/* Top retro tile mosaic border */
+.tile-strip{
+  height:12px;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--tile) 0 22px,
+      var(--paper) 22px 24px,
+      var(--chili) 24px 36px,
+      var(--paper) 36px 38px,
+      var(--tile) 38px 60px,
+      var(--paper) 60px 62px,
+      var(--mustard) 62px 74px,
+      var(--paper) 74px 76px);
+  border-bottom:2px solid var(--frame);
+}
+
+/* Header: Taichung vintage order-slip & market signboard */
+header{
+  background:var(--card);
+  border-bottom:2px solid var(--frame);
+  padding:18px 0 14px;
+}
+.head-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.chop{
+  flex:none;
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  background:var(--chili);
+  color:#fff;
+  border:2px solid var(--frame);
+  box-shadow:var(--shadow-sm);
+  display:grid;
+  place-items:center;
+}
+.brand-txt h1{
+  margin:0;
+  font-size:clamp(26px,4.6vw,42px);
+  line-height:1.12;
+  font-weight:900;
+  letter-spacing:.03em;
+  color:var(--tile);
+}
+:root[data-theme=dark] .brand-txt h1{color:#f3ede0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand-txt h1{color:#f3ede0}}
+.brand-txt p{
+  margin:4px 0 0;
+  font-size:15px;
+  color:var(--soft);
+  max-width:40em;
+}
+.brand-txt #total{
+  font-weight:800;
+  color:var(--chili);
+}
+:root[data-theme=dark] .brand-txt #total{color:#ff8a65}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand-txt #total{color:#ff8a65}}
+
+#theme-btn{
+  flex:none;
+  min-height:44px;
+  min-width:44px;
+  padding:6px 12px;
+  border-radius:10px;
+  border:2px solid var(--frame);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .12s ease,background-color .15s ease;
+}
+#theme-btn:hover{background:var(--paper-alt)}
+#theme-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--frame)}
+
+/* Area selector: market stall wooden tags */
+.signs-wrap{margin-top:14px}
+#signs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.sign{
+  flex:none;
+  min-height:44px;
+  padding:6px 12px 6px 14px;
+  border:2px solid var(--frame);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--ink);
+  font-weight:700;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  position:relative;
+  transition:transform .12s ease,background-color .15s ease,color .15s ease;
+}
+.sign::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  border:1.5px solid var(--soft);
+  flex:none;
+}
+.sign span{line-height:1.2}
+.sign small{
+  font-size:14px;
+  font-weight:800;
+  line-height:1;
+  padding:3px 7px;
+  border-radius:999px;
+  background:var(--paper-alt);
+  color:var(--soft);
+  font-variant-numeric:tabular-nums;
+}
+.sign:hover{background:var(--tile-soft)}
+.sign[aria-pressed=true]{
+  background:var(--tile);
+  color:#fff;
+  border-color:var(--frame);
+  box-shadow:var(--shadow-sm);
+}
+.sign[aria-pressed=true]::before{
+  border-color:var(--mustard);
+  background:var(--mustard);
+}
+.sign[aria-pressed=true] small{
+  background:rgba(255,255,255,.2);
+  color:#fff;
+}
+
+/* Search & filter order-slip header */
+#bar{
+  background:var(--paper-alt);
+  border-bottom:2px solid var(--frame);
+  padding:12px 0;
+}
+#bar .in{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:10px;
+}
+#bar label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--soft);
+}
+#bar input,#bar select{
+  width:100%;
+  min-height:46px;
+  height:46px;
+  font-size:16px;
+  font-weight:500;
+  border:2px solid var(--frame);
+  border-radius:8px;
+  background:var(--card);
+  color:var(--ink);
+  padding:0 12px;
+}
+#bar input::placeholder{color:var(--soft);opacity:.85}
+
+/* Toolbar */
+#act{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  padding:16px 0 6px;
+}
+#count{
+  margin-right:auto;
+  font-size:16px;
+  font-weight:800;
+  color:var(--ink);
+  background:var(--card);
+  border:2px solid var(--frame);
+  border-radius:999px;
+  padding:6px 14px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+}
+.b{
+  min-height:44px;
+  padding:6px 14px;
+  border:2px solid var(--frame);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:8px;
+  font-size:15px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .12s ease,background-color .15s ease,color .15s ease;
+}
+.b:hover:not(:disabled){background:var(--paper-alt)}
+.b:active:not(:disabled){transform:translate(1px,1px);box-shadow:1px 1px 0 var(--frame)}
+.b:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.b[aria-pressed=true]{
+  background:var(--tile);
+  color:#fff;
+}
+#rnd{
+  background:var(--mustard-soft);
+  color:var(--mustard-ink);
+}
+#rnd:hover:not(:disabled){
+  background:var(--mustard);
+  color:#1a1204;
+}
+#copy{
+  background:var(--tile-soft);
+  color:var(--tile);
+}
+:root[data-theme=dark] #copy{color:#a8e6cb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #copy{color:#a8e6cb}}
+
+/* Section headers */
+section{margin-top:24px}
+h2{
+  margin:0 0 12px;
+  padding-bottom:8px;
+  border-bottom:2px dashed var(--line);
+  font-size:24px;
+  font-weight:900;
+  line-height:1.25;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--tile);
+}
+:root[data-theme=dark] h2{color:#a8e6cb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#a8e6cb}}
+h2::before{
+  content:"";
+  width:12px;
+  height:12px;
+  background:var(--chili);
+  border:2px solid var(--frame);
+  transform:rotate(45deg);
+  flex:none;
+}
+h2 small{
+  font-size:14px;
+  font-weight:700;
+  color:var(--soft);
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  padding:2px 10px;
+}
+
+/* Store cards: tactile order-slip tickets */
+.g{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));
+  gap:16px;
+}
+article{
+  background:var(--card);
+  border:2px solid var(--frame);
+  border-radius:12px;
+  padding:15px 16px 14px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  transition:transform .14s ease,box-shadow .14s ease;
+}
+article:hover{
+  transform:translate(-1px,-1px);
+  box-shadow:4px 4px 0 var(--frame);
+}
+article.is-been{
+  background:linear-gradient(135deg,var(--card) 78%,var(--tile-soft) 100%);
+}
+article.is-been::after{
+  content:"已去過";
+  position:absolute;
+  top:12px;
+  right:14px;
+  font-size:14px;
+  font-weight:900;
+  color:var(--tile);
+  border:2px solid var(--tile);
+  border-radius:6px;
+  padding:1px 7px;
+  transform:rotate(-5deg);
+  opacity:.82;
+  pointer-events:none;
+}
+:root[data-theme=dark] article.is-been::after{color:#8ce0bc;border-color:#8ce0bc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) article.is-been::after{color:#8ce0bc;border-color:#8ce0bc}}
+
+article.pick{
+  outline:4px solid var(--mustard);
+  outline-offset:2px;
+  animation:pop .45s ease;
+}
+@keyframes pop{
+  0%{transform:scale(.98)}
+  50%{transform:scale(1.015)}
+  100%{transform:scale(1)}
+}
+
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:8px;
+  padding-right:64px;
+}
+.tag{
+  font-size:14px;
+  font-weight:700;
+  line-height:1.25;
+  padding:2px 9px;
+  border-radius:6px;
+  background:var(--paper-alt);
+  color:var(--soft);
+  border:1px solid var(--line);
+}
+.tag-ok{background:var(--tile-soft);color:var(--tile);border-color:transparent}
+:root[data-theme=dark] .tag-ok{color:#a8e6cb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag-ok{color:#a8e6cb}}
+.tag-warn{background:var(--mustard-soft);color:var(--mustard-ink);border-color:transparent}
+
+h3{
+  font-size:21px;
+  font-weight:900;
+  margin:0;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+}
+.food{
+  margin:8px 0 0;
+  padding:6px 10px;
+  background:var(--paper);
+  border-left:4px solid var(--chili);
+  border-radius:0 6px 6px 0;
+  font-size:15px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+.loc{
+  margin:8px 0 0;
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  color:var(--soft);
+  font-size:15px;
+  overflow-wrap:anywhere;
+}
+.loc .ic{margin-top:3px;color:var(--tile)}
+:root[data-theme=dark] .loc .ic{color:#8ce0bc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .loc .ic{color:#8ce0bc}}
+
+.st{
+  margin:8px 0 0;
+  padding:6px 10px;
+  border-radius:6px;
+  background:var(--mustard-soft);
+  border:1px dashed var(--mustard);
+  font-size:14px;
+  color:var(--mustard-ink);
+}
+.st b{font-weight:900}
+
+.do{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:auto;
+  padding-top:14px;
+}
+.go{
+  flex:1 1 120px;
+  min-height:44px;
+  padding:6px 12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:var(--chili);
+  color:#fff;
+  text-decoration:none;
+  border:2px solid var(--frame);
+  border-radius:8px;
+  font-size:15px;
+  font-weight:800;
+  box-shadow:var(--shadow-sm);
+  transition:transform .12s ease,background-color .15s ease;
+}
+.go:hover{background:var(--chili-hover)}
+.go:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--frame)}
+.no{
+  flex:1 1 120px;
+  min-height:44px;
+  padding:6px 10px;
+  border-radius:8px;
+  border:1.5px dashed var(--line);
+  background:var(--paper);
+  font-size:14px;
+  color:var(--soft);
+  display:flex;
+  align-items:center;
+}
+.do .b{
+  padding:6px 11px;
+  font-size:14px;
+  box-shadow:none;
+}
+.do .b.act-f[aria-pressed=true]{
+  background:var(--chili-soft);
+  color:var(--chili);
+  border-color:var(--chili);
+}
+:root[data-theme=dark] .do .b.act-f[aria-pressed=true]{color:#ff9473;border-color:#ff9473}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .do .b.act-f[aria-pressed=true]{color:#ff9473;border-color:#ff9473}}
+
+.do .b.act-b[aria-pressed=true]{
+  background:var(--tile);
+  color:#fff;
+  border-color:var(--frame);
+}
+
+/* Empty state */
+#none{
+  margin:32px auto;
+  max-width:460px;
+  padding:28px 20px;
+  text-align:center;
+  background:var(--card);
+  border:2px dashed var(--frame);
+  border-radius:12px;
+}
+#none p{margin:0 0 14px;font-size:16px;font-weight:700}
+
+/* Footer: vintage market notice board */
+footer{
+  background:var(--tile-deep);
+  color:#f3ede0;
+  margin-top:48px;
+  border-top:4px solid var(--mustard);
+  padding:30px 0 36px;
+}
+.foot-box{
+  border:1.5px solid rgba(243,237,224,.32);
+  border-radius:12px;
+  padding:20px 22px;
+}
+footer h2{
+  margin:0 0 12px;
+  padding-bottom:8px;
+  border-bottom:1px dashed rgba(243,237,224,.35);
+  font-size:20px;
+  color:var(--mustard);
+}
+footer h2::before{background:var(--mustard);border-color:#133528}
+footer ul{margin:0;padding-left:1.25em;max-width:52em}
+footer li{margin:7px 0;font-size:15px;line-height:1.6}
+footer a{color:#ffd970;font-weight:700}
+
+/* Toast */
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100vw - 32px);
+  background:var(--tile-deep);
+  color:#fff;
+  padding:11px 18px;
+  border-radius:10px;
+  border:2px solid var(--mustard);
+  font-size:15px;
+  font-weight:700;
+  box-shadow:0 8px 24px rgba(0,0,0,.32);
+  z-index:50;
+}
 [hidden]{display:none!important}
-@media(max-width:640px){#bar .in{grid-template-columns:1fr 1fr}#bar label:first-child{grid-column:1/-1}#count{width:100%}.sign{width:52px;height:146px}.sign span{font-size:20px}header{padding-top:18px}}
+
+/* Mobile optimization: keep first viewport tight so controls & first card appear quickly */
+@media(max-width:640px){
+  header{padding:12px 0 10px}
+  .chop{width:46px;height:46px;border-radius:10px}
+  .brand{gap:10px}
+  .brand-txt p{font-size:14px}
+  #theme-btn span{display:none}
+  .signs-wrap{margin-top:10px}
+  #signs{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding:2px 2px 6px;
+    margin-inline:-2px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--line) transparent;
+  }
+  #bar{padding:10px 0}
+  #bar .in{grid-template-columns:1fr 1fr;gap:8px}
+  #bar label:first-child{grid-column:1/-1}
+  #act{padding:12px 0 4px}
+  #count{width:100%;justify-content:center}
+  section{margin-top:18px}
+  .foot-box{padding:16px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>脆-台中美食地圖</h1>
-<p>網友推薦的口袋名單，共 <span id="total"></span> 筆。先選一區，再點「開地圖」出發。</p>
-<div id="signs" role="group" aria-label="選行政區"></div>
-</div></header>
-<div id="bar"><div class="in">
-<label>找店名、餐點或路名<input id="q" type="search" placeholder="例如：肉圓、北屯 早餐" autocomplete="off"></label>
-<label>想吃什麼<select id="cat"></select></label>
-<label>位置資料<select id="loc"><option value="">全部</option><option>有門牌</option><option>只有路名或商圈</option><option>待確認</option></select></label>
-</div></div>
+<div class="tile-strip" aria-hidden="true"></div>
+<header>
+  <div class="in">
+    <div class="head-top">
+      <div class="brand">
+        <div class="chop" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 11c0-2 1.8-2.4 1.8-4.4M18 10c0-2 1.8-2.4 1.8-4.4M24 11c0-2 1.8-2.4 1.8-4.4"/>
+            <path d="M5 17h26a13 13 0 0 1-26 0Z" fill="#ffd970" stroke="#fff"/>
+            <path d="M12 30h12" stroke="#fff"/>
+          </svg>
+        </div>
+        <div class="brand-txt">
+          <h1>脆-台中美食地圖</h1>
+          <p>網友推薦的口袋名單，共 <span id="total"></span> 筆。先選一區，再點「開地圖」出發。</p>
+        </div>
+      </div>
+      <button id="theme-btn" type="button" aria-label="切換深淺色外觀">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <span>深淺色</span>
+      </button>
+    </div>
+    <div class="signs-wrap">
+      <div id="signs" role="group" aria-label="選行政區"></div>
+    </div>
+  </div>
+</header>
+
+<div id="bar">
+  <div class="in">
+    <label>找店名、餐點或路名<input id="q" type="search" placeholder="例如：肉圓、北屯 早餐" autocomplete="off"></label>
+    <label>想吃什麼<select id="cat"></select></label>
+    <label>位置資料<select id="loc"><option value="">全部</option><option>有門牌</option><option>只有路名或商圈</option><option>待確認</option></select></label>
+  </div>
+</div>
+
 <main class="in">
-<div id="act"><span id="count" aria-live="polite"></span>
-<button class="b" id="fav" aria-pressed="false">只看收藏</button>
-<button class="b" id="copy" hidden>複製收藏清單</button>
-<button class="b" id="rnd">幫我挑一間</button>
-<button class="b" id="clr">清除條件</button></div>
-<div id="list"></div>
-<div id="none" hidden><p>沒有符合的店。</p><button class="b" id="clr2">清除條件，看全部</button></div>
+  <div id="act">
+    <span id="count" aria-live="polite"></span>
+    <button class="b" id="fav" type="button" aria-pressed="false">只看收藏</button>
+    <button class="b" id="copy" type="button" hidden>複製收藏清單</button>
+    <button class="b" id="rnd" type="button">幫我挑一間</button>
+    <button class="b" id="clr" type="button">清除條件</button>
+  </div>
+  <div id="list"></div>
+  <div id="none" hidden>
+    <p>沒有符合的店。</p>
+    <button class="b" id="clr2" type="button">清除條件，看全部</button>
+  </div>
 </main>
-<footer><div class="in"><h2>出發前請先看</h2><ul>
-<li>店家是否還在營業、營業時間和地址，都沒有逐家確認。請以 Google 地圖或店家公告為準。</li>
-<li>「開地圖」是用店名和地區去搜尋，不是精確定位，可能出現同名店或分店。</li>
-<li>標示「待確認」的，是店名、分店或位置還不清楚的線索。</li>
-<li>收藏與「去過」只存在你這支手機或這台電腦的瀏覽器裡，不會傳給別人，清除瀏覽資料後會消失。</li>
-<li>名單整理自 <a href="https://www.threads.com/@sunnylin_5/post/DeovaKmE6ge" target="_blank" rel="noopener noreferrer">Threads 公開貼文與部分留言</a>，已盡量排除店家自己宣傳的留言。本頁與各店家沒有合作關係。</li>
-<li>名單整理日期 2026-12-29；網頁更新日期 <span id="date"></span>。</li>
-</ul></div></footer>
+
+<footer>
+  <div class="in">
+    <div class="foot-box">
+      <h2>出發前請先看</h2>
+      <ul>
+        <li>店家是否還在營業、營業時間和地址，都沒有逐家確認。請以 Google 地圖或店家公告為準。</li>
+        <li>「開地圖」是用店名和地區去搜尋，不是精確定位，可能出現同名店或分店。</li>
+        <li>標示「待確認」的，是店名、分店或位置還不清楚的線索。</li>
+        <li>收藏與「去過」只存在你這支手機或這台電腦的瀏覽器裡，不會傳給別人，清除瀏覽資料後會消失。</li>
+        <li>名單整理自 <a href="https://www.threads.com/@sunnylin_5/post/DeovaKmE6ge" target="_blank" rel="noopener noreferrer">Threads 公開貼文與部分留言</a>，已盡量排除店家自己宣傳的留言。本頁與各店家沒有合作關係。</li>
+        <li>名單整理日期 2026-12-29；網頁更新日期 <span id="date"></span>。</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
 <div id="toast" role="status" hidden></div>
+
 <script>
 const DATA={
 "date":"2026-12-30",
@@ -302,36 +914,149 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/臺/g,'台').replace(/[焿羮]/g,'羹').replace(/滷肉|魯肉/g,'滷肉').replace(/控肉|爌肉/g,'爌肉').replace(/土司/g,'吐司').replace(/早點/g,'早餐');
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return new Set(Array.isArray(v)?v:[])}catch(e){return new Set()}};
 const save=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]));return true}catch(e){return false}};
+
+const IC={
+  pin:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></svg>',
+  map:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+  bm:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4Z"/></svg>',
+  chk:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+};
+
 const rows=DATA.rows,UN='待確認';
 rows.forEach(r=>r.t=norm([r.area,r.name,r.food,r.loc].join(' ')));
 const fav=load('tcf-fav'),been=load('tcf-been');
 let area='',only=false,shown=[],tm;
+
 const group=k=>rows.reduce((m,r)=>m.set(r[k],(m.get(r[k])||0)+1),new Map());
-$('total').textContent=rows.length;$('date').textContent=DATA.date;
-const areas=[['全部',rows.length],...DATA.areas.map(a=>[a,group('area').get(a)||0]).filter(a=>a[1])];
-$('signs').innerHTML=areas.map(([a,n])=>`<button class="sign" data-a="${a==='全部'?'':esc(a)}" aria-label="${esc(a)} ${n} 筆"><span>${esc(a)}</span><small>${n}</small></button>`).join('');
+$('total').textContent=rows.length;
+$('date').textContent=DATA.date;
+
+const areaCounts=group('area');
+const areas=[['全部',rows.length],...DATA.areas.map(a=>[a,areaCounts.get(a)||0]).filter(a=>a[1])];
+$('signs').innerHTML=areas.map(([a,n])=>`<button class="sign" type="button" data-a="${a==='全部'?'':esc(a)}" aria-label="${esc(a)} ${n} 筆"><span>${esc(a)}</span><small>${n}</small></button>`).join('');
 $('cat').innerHTML='<option value="">全部</option>'+[...group('cat')].sort((a,b)=>(a[0]==='其他')-(b[0]==='其他')||b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}">${esc(c)}（${n}）</option>`).join('');
-const say=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2600)};
-const card=r=>`<article id="${esc(r.id)}"><h3>${esc(r.name)}</h3><p>${esc(r.food)}</p><p class="loc">${esc(r.loc)}</p>${r.st===UN?'<p class="st"><b>待確認</b>：店名、分店或位置還不確定</p>':''}<div class="do">${r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="開地圖：${esc(r.name)}">開地圖</a>`:'<span class="no">線索太少，無法直接查地圖</span>'}<button class="b" data-f="${esc(r.id)}" aria-pressed="${fav.has(r.id)}" aria-label="收藏 ${esc(r.name)}">${fav.has(r.id)?'已收藏':'收藏'}</button><button class="b" data-b="${esc(r.id)}" aria-pressed="${been.has(r.id)}" aria-label="去過 ${esc(r.name)}">去過</button></div></article>`;
-const draw=()=>{
- const w=norm($('q').value).split(/\s+/).filter(Boolean),c=$('cat').value,l=$('loc').value;
- shown=rows.filter(r=>(!area||r.area===area)&&(!c||r.cat===c)&&(!l||r.st===l)&&(!only||fav.has(r.id))&&w.every(x=>r.t.includes(x)));
- $('list').innerHTML=DATA.areas.map(a=>{const s=shown.filter(r=>r.area===a);return s.length?`<section><h2>${esc(a===UN?'還不確定在哪一區':a)} <small>${s.length} 筆</small></h2><div class="g">${s.map(card).join('')}</div></section>`:''}).join('');
- $('count').textContent=`找到 ${shown.length} 筆`;
- $('none').hidden=!!shown.length;$('none').firstElementChild.textContent=only&&!fav.size?'還沒有收藏。在店家卡片按「收藏」就會出現在這裡。':'沒有符合的店。';
- document.querySelectorAll('.sign').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));
- $('fav').setAttribute('aria-pressed',only);$('fav').textContent=`只看收藏（${fav.size}）`;$('copy').hidden=!fav.size;$('rnd').disabled=!shown.length;
+
+const say=t=>{
+  $('toast').textContent=t;
+  $('toast').hidden=false;
+  clearTimeout(tm);
+  tm=setTimeout(()=>$('toast').hidden=true,2600);
 };
+
+const stClass=s=>s==='有門牌'?'tag tag-ok':(s===UN?'tag tag-warn':'tag');
+
+const card=r=>{
+  const isF=fav.has(r.id),isB=been.has(r.id);
+  return `<article id="${esc(r.id)}" class="${isB?'is-been':''}">`+
+    `<div class="meta"><span class="tag">${esc(r.cat)}</span><span class="${stClass(r.st)}">${esc(r.st)}</span></div>`+
+    `<h3>${esc(r.name)}</h3>`+
+    `<p class="food">${esc(r.food)}</p>`+
+    `<p class="loc">${IC.pin}<span>${esc(r.loc)}</span></p>`+
+    `${r.st===UN?'<p class="st"><b>待確認</b>：店名、分店或位置還不確定</p>':''}`+
+    `<div class="do">`+
+      `${r.url?`<a class="go" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="開地圖：${esc(r.name)}"><span>開地圖</span>${IC.map}</a>`:'<span class="no">線索太少，無法直接查地圖</span>'}`+
+      `<button class="b act-f" type="button" data-f="${esc(r.id)}" aria-pressed="${isF}" aria-label="收藏 ${esc(r.name)}">${IC.bm}<span class="lbl">${isF?'已收藏':'收藏'}</span></button>`+
+      `<button class="b act-b" type="button" data-b="${esc(r.id)}" aria-pressed="${isB}" aria-label="去過 ${esc(r.name)}">${IC.chk}<span class="lbl">去過</span></button>`+
+    `</div></article>`;
+};
+
+const draw=()=>{
+  const w=norm($('q').value).split(/\s+/).filter(Boolean),c=$('cat').value,l=$('loc').value;
+  shown=rows.filter(r=>(!area||r.area===area)&&(!c||r.cat===c)&&(!l||r.st===l)&&(!only||fav.has(r.id))&&w.every(x=>r.t.includes(x)));
+  $('list').innerHTML=DATA.areas.map(a=>{
+    const s=shown.filter(r=>r.area===a);
+    return s.length?`<section><h2>${esc(a===UN?'還不確定在哪一區':a)} <small>${s.length} 筆</small></h2><div class="g">${s.map(card).join('')}</div></section>`:'';
+  }).join('');
+  $('count').textContent=`找到 ${shown.length} 筆`;
+  $('none').hidden=!!shown.length;
+  $('none').firstElementChild.textContent=only&&!fav.size?'還沒有收藏。在店家卡片按「收藏」就會出現在這裡。':'沒有符合的店。';
+  document.querySelectorAll('.sign').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===area));
+  $('fav').setAttribute('aria-pressed',only);
+  $('fav').textContent=`只看收藏（${fav.size}）`;
+  $('copy').hidden=!fav.size;
+  $('rnd').disabled=!shown.length;
+};
+
 const reset=()=>{area='';only=false;$('q').value='';$('cat').value='';$('loc').value='';draw()};
+
 $('signs').addEventListener('click',e=>{const b=e.target.closest('.sign');if(b){area=b.dataset.a;draw()}});
-$('q').addEventListener('input',draw);$('cat').addEventListener('change',draw);$('loc').addEventListener('change',draw);
+$('q').addEventListener('input',draw);
+$('cat').addEventListener('change',draw);
+$('loc').addEventListener('change',draw);
 $('fav').addEventListener('click',()=>{only=!only;draw()});
-$('clr').addEventListener('click',reset);$('clr2').addEventListener('click',reset);
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f,s=f?fav:been,id=f||b.dataset.b;s.has(id)?s.delete(id):s.add(id);const ok=save(f?'tcf-fav':'tcf-been',s);if(f&&only)draw();else{b.setAttribute('aria-pressed',s.has(id));if(f){b.textContent=s.has(id)?'已收藏':'收藏';$('fav').textContent=`只看收藏（${fav.size}）`;$('copy').hidden=!fav.size}}if(!ok)say('這個瀏覽器不能存檔，關掉後收藏會消失')});
-$('rnd').addEventListener('click',()=>{const p=shown.filter(r=>r.url&&r.st!==UN),r=(p.length?p:shown)[Math.floor(Math.random()*(p.length||shown.length))];document.querySelectorAll('.pick').forEach(x=>x.classList.remove('pick'));const el=$(r.id);el.classList.add('pick');el.scrollIntoView({block:'center'});say('就吃這間：'+r.name)});
-$('copy').addEventListener('click',async()=>{const t=rows.filter(r=>fav.has(r.id)).map(r=>`${r.name}（${r.area}）${r.food}\n${r.url||r.loc}`).join('\n\n');try{await navigator.clipboard.writeText(t);say('已複製，可以貼到 LINE')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();say(ok?'已複製，可以貼到 LINE':'這個瀏覽器不允許複製')}});
+$('clr').addEventListener('click',reset);
+$('clr2').addEventListener('click',reset);
+
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const f=b.dataset.f,id=f||b.dataset.b;
+  if(!id)return;
+  const s=f?fav:been;
+  s.has(id)?s.delete(id):s.add(id);
+  const ok=save(f?'tcf-fav':'tcf-been',s);
+  if(f&&only)draw();
+  else{
+    const on=s.has(id);
+    b.setAttribute('aria-pressed',on);
+    if(f){
+      const lbl=b.querySelector('.lbl');
+      if(lbl)lbl.textContent=on?'已收藏':'收藏';
+      $('fav').textContent=`只看收藏（${fav.size}）`;
+      $('copy').hidden=!fav.size;
+    }else{
+      const art=b.closest('article');
+      if(art)art.classList.toggle('is-been',on);
+    }
+  }
+  if(!ok)say('這個瀏覽器不能存檔，關掉後收藏會消失');
+});
+
+$('rnd').addEventListener('click',()=>{
+  const p=shown.filter(r=>r.url&&r.st!==UN);
+  const pool=p.length?p:shown;
+  if(!pool.length)return;
+  const r=pool[Math.floor(Math.random()*pool.length)];
+  document.querySelectorAll('.pick').forEach(x=>x.classList.remove('pick'));
+  const el=$(r.id);
+  if(el){
+    el.classList.add('pick');
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'});
+  }
+  say('就吃這間：'+r.name);
+});
+
+$('copy').addEventListener('click',async()=>{
+  const t=rows.filter(r=>fav.has(r.id)).map(r=>`${r.name}（${r.area}）${r.food}\n${r.url||r.loc}`).join('\n\n');
+  try{
+    await navigator.clipboard.writeText(t);
+    say('已複製，可以貼到 LINE');
+  }catch(e){
+    const a=document.createElement('textarea');
+    a.value=t;
+    document.body.append(a);
+    a.select();
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch(x){}
+    a.remove();
+    say(ok?'已複製，可以貼到 LINE':'這個瀏覽器不允許複製');
+  }
+});
+
+$('theme-btn').addEventListener('click',()=>{
+  const root=document.documentElement;
+  const cur=root.getAttribute('data-theme');
+  const sysDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const next=(cur==='dark'||(!cur&&sysDark))?'light':'dark';
+  root.setAttribute('data-theme',next);
+});
+
 const hot=window.claude&&window.claude.hot;
-const start=d=>{if(d&&d.v){area=d.v[0];only=d.v[1];$('q').value=d.v[2];$('cat').value=d.v[3];$('loc').value=d.v[4]}draw()};
+const start=d=>{
+  if(d&&d.v){area=d.v[0];only=d.v[1];$('q').value=d.v[2];$('cat').value=d.v[3];$('loc').value=d.v[4]}
+  draw();
+};
 if(hot&&hot.snapshot)hot.snapshot(()=>({v:[area,only,$('q').value,$('cat').value,$('loc').value]}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 }
